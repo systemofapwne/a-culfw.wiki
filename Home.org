@@ -1,0 +1,20 @@
+This fork allows to disable the airtime limit of ~1% (aka credits), that is mandatory in certain regions across the world.
+
+In order to compile the firmware with credits disabled, cd into the =culf/Devices= directory, select your platform and open the =boards.h=
+
+Add the following line somwhere at the beginning after the =#define _BOARD_H= define
+#+begin_src c
+#ifndef _BOARD_H
+#define _BOARD_H
+
+//Add this line e.g. here
+#define NO_CREDITS
+
+//.. dont touch other code below here
+#+end_src
+
+Now compile and flash the firmware as usual via
+#+begin_src sh
+make
+./flash.sh
+#+end_src
